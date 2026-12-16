@@ -3,7 +3,7 @@
 @description A Dracula dark theme for ServiceNow workspaces, Service Portal, and Knowledge, with consistent surfaces, readable controls, and accessible contrast.
 @author kawells
 @namespace https://github.com/kawells/Dracula-ServiceNow
-@version 1.34
+@version 1.37
 ==/UserStyle== */
 /* Shared palette and semantic tokens; component overrides follow below.
    ServiceNow expects RGB triplets, while portal CSS uses complete colors.
@@ -364,9 +364,9 @@
         /* Date glyphs and collapse arrows inherit this; section titles override it. */
         --now-view-control_header--primary--color: var(--dracula-comment-rgb);
 
-        /* Fields and controls */
+        /* Editable fields stay outlined; read-only values use dark, flat surfaces. */
         --now-form-control-input--primary--background-color: var(--dracula-background-rgb);
-        --now-form-control-input--primary--background-color--readonly: var(--dracula-background-rgb);
+        --now-form-control-input--primary--background-color--readonly: var(--dracula-dark-rgb);
         --now-form-control-input--primary--background-color--focus: var(--dracula-background-rgb);
         --now-form-control-input--primary--border-color: var(--dracula-comment-rgb);
         --now-form-control-input--primary--border-color--readonly: var(--dracula-comment-rgb);
@@ -397,8 +397,10 @@
         --now-input--background-color: var(--dracula-background-rgb);
         --now-input--background-color--focus: var(--dracula-background-rgb);
         --now-input--background-color--hover: var(--dracula-hover-rgb);
-        --now-input--background-color--readonly: var(--dracula-background-rgb);
+        --now-input--background-color--readonly: var(--dracula-dark-rgb);
         --now-input--background-color-alpha--readonly: 1;
+        --now-input--border-width--readonly: 0;
+        --now-input--border-block-end-width--readonly: 0;
         --now-input--border-color: var(--dracula-comment-rgb);
         --now-input--border-block-end-color: var(--dracula-comment-rgb);
         --now-input--border-color--readonly: var(--dracula-comment-rgb);
@@ -413,8 +415,10 @@
         --now-select--background-color--focus: var(--dracula-background-rgb);
         --now-select--background-color--hover: var(--dracula-hover-rgb);
         --now-select--background-color--opened: var(--dracula-selection-rgb);
-        --now-select--background-color--readonly: var(--dracula-background-rgb);
+        --now-select--background-color--readonly: var(--dracula-dark-rgb);
         --now-select--background-color-alpha--readonly: 1;
+        --now-select--border-width--readonly: 0;
+        --now-select--border-block-end-width--readonly: 0;
         --now-select--border-color: var(--dracula-comment-rgb);
         --now-select--border-block-end-color: var(--dracula-comment-rgb);
         --now-select--border-color--readonly: var(--dracula-comment-rgb);
@@ -430,8 +434,10 @@
         --now-textarea--background-color: var(--dracula-background-rgb);
         --now-textarea--background-color--focus: var(--dracula-background-rgb);
         --now-textarea--background-color--hover: var(--dracula-hover-rgb);
-        --now-textarea--background-color--readonly: var(--dracula-background-rgb);
+        --now-textarea--background-color--readonly: var(--dracula-dark-rgb);
         --now-textarea--background-color-alpha--readonly: 1;
+        --now-textarea--border-width--readonly: 0;
+        --now-textarea--border-block-end-width--readonly: 0;
         --now-textarea--border-color: var(--dracula-comment-rgb);
         --now-textarea--border-block-end-color: var(--dracula-comment-rgb);
         --now-textarea--border-color--readonly: var(--dracula-comment-rgb);
@@ -445,8 +451,10 @@
         --now-typeahead--background-color: var(--dracula-background-rgb);
         --now-typeahead--background-color--focus: var(--dracula-background-rgb);
         --now-typeahead--background-color--hover: var(--dracula-hover-rgb);
-        --now-typeahead--background-color--readonly: var(--dracula-background-rgb);
+        --now-typeahead--background-color--readonly: var(--dracula-dark-rgb);
         --now-typeahead--background-color-alpha--readonly: 1;
+        --now-typeahead--border-width--readonly: 0;
+        --now-typeahead--border-block-end-width--readonly: 0;
         --now-typeahead--border-color: var(--dracula-comment-rgb);
         --now-typeahead--border-block-end-color: var(--dracula-comment-rgb);
         --now-typeahead--border-color--readonly: var(--dracula-comment-rgb);
@@ -468,8 +476,8 @@
         --now-badge--secondary_low--border-color: var(--dracula-bright-purple-rgb);
         --now-badge--secondary_low--color: var(--dracula-background-rgb);
 
-        /* SLA warning values retain their status color without pale native fills. */
-        --now-highlighted-value--tertiary_warning--background-color: var(--dracula-background-rgb);
+        /* This RGB() fill has no alpha token; a fourth channel exposes striped rows. */
+        --now-highlighted-value--tertiary_warning--background-color: var(--dracula-background-rgb), 0;
         --now-highlighted-value--tertiary_warning--border-color: var(--dracula-yellow-rgb);
         --now-highlighted-value--tertiary_warning--color: var(--dracula-foreground-rgb);
         --now-highlighted-value_icon--tertiary_warning--color: var(--dracula-yellow-rgb);
@@ -493,6 +501,11 @@
         --now-dropdown-list--color: var(--dracula-foreground-rgb);
         --now-dropdown-list--color--focus: var(--dracula-foreground-rgb);
         --now-dropdown-list--color--selected: var(--dracula-foreground-rgb);
+        --now-dropdown-list_sublabel--color: var(--dracula-foreground-rgb);
+        --now-dropdown-list_sublabel--color--focus: var(--dracula-foreground-rgb);
+        --now-dropdown-list_sublabel--color--selected: var(--dracula-foreground-rgb);
+        --now-dropdown-list_heading--background-color: var(--dracula-dark-rgb);
+        --now-dropdown-list_heading--color: var(--dracula-foreground-rgb);
         --now-dropdown_icon--bare_secondary--color: var(--dracula-foreground-rgb);
         --now-dropdown_icon--bare_secondary--color--active: var(--dracula-foreground-rgb);
         --now-dropdown_icon--bare_secondary--color--hover: var(--dracula-cyan-rgb);
