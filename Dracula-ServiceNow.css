@@ -1,0 +1,1138 @@
+/* ==UserStyle== 
+@name Dracula for ServiceNow
+@description A Dracula dark theme for ServiceNow workspaces, Service Portal, and Knowledge, with consistent surfaces, readable controls, and accessible contrast.
+@author kawells
+@namespace https://github.com/kawells/Dracula-ServiceNow
+@version 1.34
+==/UserStyle== */
+/* Shared palette and semantic tokens; component overrides follow below.
+   ServiceNow expects RGB triplets, while portal CSS uses complete colors.
+   Keep this scope aligned with the two application scopes below. */
+@-moz-document regexp("https:\\/\\/([a-zA-Z0-9-]*(?<!preprod)\\.service-now\\.com|mysupport\\.[a-zA-Z0-9-]*\\.[a-zA-Z]*)\\/now?(\\/[a-zA-Z0-9-._~:/?#[\\]@!$&'()*+,;=%]*)?"), regexp("https:\\/\\/(?:[a-zA-Z0-9-]+\\.)+service-now\\.com\\/sp.*"), regexp("https:\\/\\/parkerh\\.service-now\\.com\\/kb(?:[/?#].*)?") {
+    :root {
+        /* Dracula Classic, UI, functional, and ANSI colors: https://draculatheme.com/spec */
+        --dracula-background-rgb: 40, 42, 54;
+        --dracula-dark-rgb: 33, 34, 44;
+        --dracula-hover-rgb: 52, 55, 70;
+        --dracula-selection-rgb: 68, 71, 90;
+        --dracula-foreground-rgb: 248, 248, 242;
+        --dracula-comment-rgb: 98, 114, 164;
+        --dracula-purple-rgb: 189, 147, 249;
+        --dracula-bright-purple-rgb: 214, 172, 255;
+        --dracula-pink-rgb: 255, 121, 198;
+        --dracula-cyan-rgb: 139, 233, 253;
+        --dracula-bright-cyan-rgb: 164, 255, 255;
+        --dracula-orange-rgb: 255, 184, 108;
+        --dracula-yellow-rgb: 241, 250, 140;
+        --dracula-green-rgb: 80, 250, 123;
+        --dracula-red-rgb: 255, 85, 85;
+        --dracula-functional-orange-rgb: 163, 149, 20;
+
+        --dracula-background: rgb(var(--dracula-background-rgb));
+        --dracula-dark: rgb(var(--dracula-dark-rgb));
+        --dracula-hover: rgb(var(--dracula-hover-rgb));
+        --dracula-selection: rgb(var(--dracula-selection-rgb));
+        --dracula-foreground: rgb(var(--dracula-foreground-rgb));
+        --dracula-comment: rgb(var(--dracula-comment-rgb));
+        --dracula-purple: rgb(var(--dracula-purple-rgb));
+        --dracula-pink: rgb(var(--dracula-pink-rgb));
+        --dracula-cyan: rgb(var(--dracula-cyan-rgb));
+        --dracula-yellow: rgb(var(--dracula-yellow-rgb));
+        --dracula-green: rgb(var(--dracula-green-rgb));
+        --dracula-red: rgb(var(--dracula-red-rgb));
+
+        /* Change shared UI roles here instead of overriding individual widgets. */
+        --dracula-page: var(--dracula-dark);
+        --dracula-surface: var(--dracula-background);
+        --dracula-text: var(--dracula-foreground);
+        --dracula-border: var(--dracula-comment);
+        --dracula-link: var(--dracula-purple);
+        --dracula-link-hover: var(--dracula-pink);
+        --dracula-focus: var(--dracula-pink);
+        --dracula-scrollbar: var(--dracula-comment);
+
+        color-scheme: dark;
+        scrollbar-color: var(--dracula-scrollbar) var(--dracula-page);
+
+        /* Inherited tokens reach components inside shadow roots. Avoid remapping
+           whole numbered color ramps: the same ramp may supply text and fills. */
+        --now-color_background--primary: var(--dracula-background-rgb);
+        --now-color_background--secondary: var(--dracula-background-rgb);
+        --now-color_background--tertiary: var(--dracula-hover-rgb);
+        --now-color_background--secondary-actionable: var(--dracula-hover-rgb);
+        --now-color_text--primary: var(--dracula-foreground-rgb);
+        --now-color_text--secondary: var(--dracula-foreground-rgb);
+        --now-color_text--tertiary: var(--dracula-foreground-rgb);
+        --now-color_text--primary-actionable: var(--dracula-purple-rgb);
+        --now-color_border--primary: var(--dracula-comment-rgb);
+        --now-color_border--secondary: var(--dracula-comment-rgb);
+        --now-color_border--tertiary: var(--dracula-comment-rgb);
+        --now-color_border--primary-actionable: var(--dracula-purple-rgb);
+        --now-color_border--secondary-actionable: var(--dracula-purple-rgb);
+        --now-color_border--tertiary-actionable: var(--dracula-purple-rgb);
+        --now-color_divider--primary: var(--dracula-comment-rgb);
+        --now-color_divider--secondary: var(--dracula-comment-rgb);
+        --now-color_divider--tertiary: var(--dracula-comment-rgb);
+        --now-color_focus-ring: var(--dracula-pink-rgb);
+        --now-color_focus-ring_shadow: var(--dracula-dark-rgb);
+        --now-container--border-color: var(--dracula-comment-rgb);
+        --now-unified-nav_menu-scrollbar--color: var(--dracula-comment-rgb);
+        --now-text-link--primary--color: var(--dracula-purple-rgb);
+        --now-text-link--primary--color--hover: var(--dracula-pink-rgb);
+        --now-text-link--primary--color--active: var(--dracula-cyan-rgb);
+        --now-text-link--secondary--color: var(--dracula-purple-rgb);
+        --now-text-link--secondary--color--hover: var(--dracula-pink-rgb);
+        --now-button-iconic--bare_tertiary--color: var(--dracula-foreground-rgb);
+        --now-button-iconic--bare_tertiary--color--hover: var(--dracula-pink-rgb);
+
+        /* Flyout menus use their own tokens rather than dropdown-list tokens. */
+        --now-flyout-menu-list--background-color: var(--dracula-background-rgb);
+        --now-flyout-menu-list--border-color: var(--dracula-comment-rgb);
+        --now-flyout-menu-list--color: var(--dracula-foreground-rgb);
+        --now-flyout-menu-list--background-color--focus: var(--dracula-hover-rgb);
+        --now-flyout-menu-list--background-color-alpha--focus: 1;
+        --now-flyout-menu-list--color--focus: var(--dracula-pink-rgb);
+        --now-flyout-menu-list--color--disabled: var(--dracula-foreground-rgb);
+        --now-flyout-menu-list_checkmark--color: var(--dracula-purple-rgb);
+        --now-flyout-menu-list_heading--background-color: var(--dracula-selection-rgb);
+        --now-flyout-menu-list_heading--color: var(--dracula-foreground-rgb);
+        --now-flyout-menu-list_divider--color: var(--dracula-comment-rgb);
+
+        /* Alert fills stay dark; status borders retain their semantic colors. */
+        --now-color_alert--critical-0: var(--dracula-background-rgb);
+        --now-color_alert--critical-1: var(--dracula-red-rgb);
+        --now-color_alert--warning-0: var(--dracula-background-rgb);
+        --now-color_alert--warning-1: var(--dracula-yellow-rgb);
+        --now-color_alert--positive-0: var(--dracula-background-rgb);
+        --now-color_alert--positive-1: var(--dracula-green-rgb);
+        --now-color_alert--info-0: var(--dracula-background-rgb);
+        --now-color_alert--info-1: var(--dracula-cyan-rgb);
+    }
+
+    ::selection {
+        background-color: var(--dracula-selection);
+        color: var(--dracula-text);
+    }
+}
+
+/* Workspace-specific mappings preserve its component variants and state pairs. */
+@-moz-document regexp("https:\\/\\/([a-zA-Z0-9-]*(?<!preprod)\\.service-now\\.com|mysupport\\.[a-zA-Z0-9-]*\\.[a-zA-Z]*)\\/now?(\\/[a-zA-Z0-9-._~:/?#[\\]@!$&'()*+,;=%]*)?") {
+    :root {
+        /* Base colors and surfaces */
+        --now-accordion--color: var(--dracula-pink-rgb);
+        --now-accordion_heading--primary--color: var(--dracula-foreground-rgb);
+        --now-accordion_heading--secondary--color: var(--dracula-foreground-rgb);
+        --now-accordion_heading--primary--color--hover: var(--dracula-pink-rgb);
+        --now-accordion_heading--secondary--color--hover: var(--dracula-pink-rgb);
+        --now-accordion_caption--primary--color: var(--dracula-foreground-rgb);
+        --now-accordion_caption--secondary--color: var(--dracula-foreground-rgb);
+        --now-accordion_caption--primary--color--hover: var(--dracula-foreground-rgb);
+        --now-accordion_caption--secondary--color--hover: var(--dracula-foreground-rgb);
+        --now-accordion_icon--color: var(--dracula-purple-rgb);
+        --now-accordion_icon--color--hover: var(--dracula-pink-rgb);
+        --now-accordion_trigger--color: var(--dracula-foreground-rgb);
+        --now-accordion_trigger--color--hover: var(--dracula-pink-rgb);
+        --now-accordion_divider--color: var(--dracula-comment-rgb);
+        --now-color--focus-2: var(--dracula-pink-rgb);
+        --now-color--interactive-2: var(--dracula-pink-rgb);
+        --now-color--interactive-3: var(--dracula-functional-orange-rgb);
+        --now-color--link-2: var(--dracula-pink-rgb);
+        --now-color--link-3: var(--dracula-orange-rgb);
+        /* List column dividers */
+        --now-color--neutral-5: var(--dracula-purple-rgb);
+        --now-color--primary-0: var(--dracula-dark-rgb);
+        --now-color--primary-1: var(--dracula-pink-rgb);
+        --now-color--primary-2: var(--dracula-orange-rgb);
+        --now-color--primary-3: var(--dracula-functional-orange-rgb);
+        --now-color--secondary-0: var(--dracula-background-rgb);
+        --now-color--secondary-1: var(--dracula-pink-rgb);
+        --now-color--secondary-2: var(--dracula-orange-rgb);
+        --now-color--secondary-3: var(--dracula-functional-orange-rgb);
+        --now-color_background--primary: var(--dracula-dark-rgb);
+        --now-color_background--tertiary: var(--dracula-background-rgb);
+        --now-color_brand--secondary: var(--dracula-dark-rgb);
+        --now-color_chrome--brand-5: var(--dracula-background-rgb);
+        --now-color_chrome--brand-8: var(--dracula-dark-rgb);
+        --now-color_selection--secondary-2: var(--dracula-pink-rgb);
+        --now-color_selection--secondary-3: var(--dracula-functional-orange-rgb);
+        --now-color_surface--brand-1: var(--dracula-background-rgb);
+        --now-color_surface--brand-2: var(--dracula-background-rgb);
+        --now-color_surface--brand-6: var(--dracula-pink-rgb);
+        --now-container-card--primary--background-color: var(--dracula-background-rgb);
+
+        /* Navigation and tabs */
+        --now-chrome-one-tab--hover--color: var(--dracula-foreground-rgb);
+        --now-chrome-one-tab--close--color: var(--dracula-foreground-rgb);
+        --now-chrome-one-tab--close--hover--color: var(--dracula-pink-rgb);
+        --now-content-tree--background-color--hover: var(--dracula-selection-rgb);
+        --now-content-tree--background-color--selected: var(--dracula-selection-rgb);
+        --now-content-tree--color: var(--dracula-foreground-rgb);
+        --now-content-tree--color--hover: var(--dracula-foreground-rgb);
+        --now-content-tree--color--selected: var(--dracula-foreground-rgb);
+        --now-content-tree_label--color--loading: var(--dracula-pink-rgb);
+        --now-content-tree_placeholder--color--active: var(--dracula-functional-orange-rgb);
+        --now-content-tree_placeholder--color--hover: var(--dracula-pink-rgb);
+        --now-content-tree_sidebar--background-color--selected: var(--dracula-purple-rgb);
+        --now-content-tree_trigger--background-color--active: var(--dracula-orange-rgb);
+        --now-content-tree_trigger--background-color--hover: var(--dracula-hover-rgb);
+        --now-content-tree_trigger--color--hover: var(--dracula-pink-rgb);
+        --now-navigation-page_tabs--primary--background-color: var(--dracula-background-rgb);
+        --now-navigation-page_tabs--primary--background-color--hover: var(--dracula-hover-rgb);
+        --now-navigation-page_tabs--primary--background-color--selected: var(--now-color_background--primary);
+        --now-navigation-page_tabs_container--primary--background-color: var(--dracula-background-rgb);
+        --now-tabs--border-color: var(--dracula-comment-rgb);
+        --now-tabs--border-color--selected: var(--dracula-purple-rgb);
+        --now-tabs--color: var(--dracula-foreground-rgb);
+        --now-tabs--color--hover: var(--dracula-purple-rgb);
+        --now-tabs--color--selected: var(--dracula-purple-rgb);
+        --now-tabs_divider--color: var(--dracula-comment-rgb);
+        --now-toolbar-nav--background-color-end: var(--dracula-dark-rgb);
+        /* Keep the sidebar gradient within the dark palette. */
+        --now-toolbar-nav--background-color-middle: var(--dracula-dark-rgb);
+        --now-toolbar-nav--background-color-start: var(--dracula-background-rgb);
+        --now-unified-nav_focus-ring--color: var(--dracula-pink-rgb);
+        --now-unified-nav_focus-ring-inner--color: var(--dracula-dark-rgb);
+        --now-unified-nav_button--background-color-alpha--hover: 1;
+        --now-unified-nav_header--background-color: var(--dracula-dark-rgb);
+        --now-unified-nav_header--color: var(--dracula-foreground-rgb);
+        --now-unified-nav_menu--background-color: var(--dracula-dark-rgb);
+        --now-unified-nav_menu-filter--background-color: var(--dracula-background-rgb);
+        --now-unified-nav_menu-filter--background-color--hover: var(--dracula-background-rgb);
+        --now-unified-nav_menu-item--color: var(--dracula-foreground-rgb);
+        --now-unified-nav_menu-subitem--color: var(--dracula-foreground-rgb);
+        --now-unified-nav_nav-menu-trigger--background-color--active: var(--dracula-hover-rgb);
+        --now-unified-nav_nav-menu-trigger--background-color--hover: var(--dracula-hover-rgb);
+        --now-unified-nav_nav-menu-trigger--color--active: var(--dracula-pink-rgb);
+        --now-unified-nav_nav-menu-trigger--color--hover: var(--dracula-pink-rgb);
+
+        /* Headings and dashboard */
+        --now-heading--header-hero--color: var(--dracula-foreground-rgb);
+        --now-heading--header-primary--color: var(--dracula-foreground-rgb);
+        --now-heading--header-secondary--color: var(--dracula-foreground-rgb);
+        --now-heading--title-primary--color: var(--dracula-foreground-rgb);
+        --now-heading--title-secondary--color: var(--dracula-foreground-rgb);
+        --now-heading--title-tertiary--color: var(--dracula-foreground-rgb);
+        --now-display-type--subhead-primary--color: var(--dracula-foreground-rgb);
+        --now-display-type--body_label--color: var(--dracula-foreground-rgb);
+        --now-display-type--tertiary--color: var(--dracula-foreground-rgb);
+        --now-popover--background-color: var(--dracula-background-rgb);
+        --now-popover--border-color: var(--dracula-purple-rgb);
+        --now-template-message-empty-state_content--color: var(--dracula-foreground-rgb);
+        --now-template-message-empty-state_heading--color: var(--dracula-foreground-rgb);
+
+        /* Buttons */
+        --now-button--bare_primary--background-color--active: var(--dracula-hover-rgb);
+        --now-button--bare_primary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button--bare_primary--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-button--bare_primary--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-button--bare_primary--color: var(--dracula-orange-rgb);
+        --now-button--bare_primary--color--hover: var(--dracula-orange-rgb);
+        --now-button--bare_primary--color--selected: var(--dracula-orange-rgb);
+        --now-button--bare_primary--color--selected_hover: var(--dracula-orange-rgb);
+        --now-button--bare_secondary--background-color--active: var(--dracula-hover-rgb);
+        --now-button--bare_secondary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button--bare_secondary--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-button--bare_secondary--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-button--bare_secondary--color: var(--dracula-pink-rgb);
+        --now-button--bare_secondary--color--active: var(--dracula-orange-rgb);
+        --now-button--bare_secondary--color--hover: var(--dracula-orange-rgb);
+        --now-button--bare_secondary--color--selected: var(--dracula-pink-rgb);
+        --now-button--bare_secondary--color--selected_active: var(--dracula-orange-rgb);
+        --now-button--bare_secondary--color--selected_hover: var(--dracula-orange-rgb);
+        --now-button--bare_tertiary--color: var(--dracula-foreground-rgb);
+        --now-button--bare_tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-button--bare_tertiary--color--active: var(--dracula-orange-rgb);
+        --now-button--bare_tertiary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button--bare_tertiary--background-color-alpha--hover: 1;
+        --now-button--bare_tertiary--background-color--active: var(--dracula-hover-rgb);
+        --now-button--bare_tertiary--background-color-alpha--active: 1;
+        --now-button--primary--background-color: var(--dracula-pink-rgb);
+        --now-button--primary--background-color--active: var(--dracula-functional-orange-rgb);
+        --now-button--primary--background-color--hover: var(--dracula-orange-rgb);
+        --now-button--primary_high-contrast--color: var(--dracula-functional-orange-rgb);
+        --now-button--primary_highlighted--background-color--selected: var(--dracula-pink-rgb);
+        --now-button--primary_highlighted--background-color--selected_active: var(--dracula-pink-rgb);
+        --now-button--primary_highlighted--background-color--selected_hover: var(--dracula-pink-rgb);
+        --now-button--secondary--background-color--active: var(--dracula-hover-rgb);
+        --now-button--secondary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button--secondary--border-color: var(--dracula-pink-rgb);
+        --now-button--secondary--border-color--active: var(--dracula-functional-orange-rgb);
+        --now-button--secondary--border-color--hover: var(--dracula-orange-rgb);
+        --now-button--secondary--color: var(--dracula-pink-rgb);
+        --now-button--secondary--color--active: var(--dracula-orange-rgb);
+        --now-button--secondary--color--hover: var(--dracula-orange-rgb);
+        --now-button--secondary_high-contrast--color: var(--dracula-orange-rgb);
+        --now-button--secondary_high-contrast--color--hover: var(--dracula-functional-orange-rgb);
+        --now-button--secondary_highlighted--background-color--selected: var(--dracula-pink-rgb);
+        --now-button--secondary_highlighted--background-color--selected_active: var(--dracula-pink-rgb);
+        --now-button--secondary_highlighted--background-color--selected_hover: var(--dracula-pink-rgb);
+        --now-button--tertiary--border-color: var(--dracula-purple-rgb);
+        --now-button--tertiary--border-color--hover: var(--dracula-pink-rgb);
+        --now-button--tertiary--color: var(--dracula-foreground-rgb);
+        --now-button--tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-button-circular--background-color: var(--dracula-pink-rgb);
+        --now-button-circular--background-color--active: var(--dracula-functional-orange-rgb);
+        --now-button-circular--background-color--hover: var(--dracula-orange-rgb);
+        --now-button-iconic--bare_primary--color: var(--dracula-purple-rgb);
+        --now-button-iconic--bare_primary--color--hover: var(--dracula-pink-rgb);
+        --now-button-iconic--bare_secondary--color: var(--dracula-foreground-rgb);
+        --now-button-iconic--bare_secondary--color--hover: var(--dracula-pink-rgb);
+        --now-button-iconic--bare_secondary--color--active: var(--dracula-orange-rgb);
+        --now-button-iconic--bare_secondary--opacity--disabled: .55;
+        --now-button-iconic--bare_tertiary--opacity--disabled: .5;
+        --now-button_icon--tertiary--color: var(--dracula-foreground-rgb);
+        --now-button_icon--tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-button_icon--bare_primary--color: var(--dracula-orange-rgb);
+        --now-button_icon--bare_primary--color--hover: var(--dracula-orange-rgb);
+        --now-button_icon--bare_secondary--color: var(--dracula-pink-rgb);
+        --now-button_icon--bare_secondary--color--hover: var(--dracula-orange-rgb);
+        --now-button_icon--bare_tertiary--color: var(--dracula-foreground-rgb);
+        --now-button_icon--bare_tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-button_icon--bare_tertiary--color--active: var(--dracula-orange-rgb);
+
+        /* Activity flags are stateful buttons, not ordinary iconic buttons. */
+        --now-button-stateful--primary--color: var(--dracula-foreground-rgb);
+        --now-button-stateful--primary--color--hover: var(--dracula-pink-rgb);
+        --now-button-stateful--primary--color--active: var(--dracula-pink-rgb);
+        --now-button-stateful--primary--color--selected: var(--dracula-yellow-rgb);
+        --now-button-stateful--primary--color--selected_hover: var(--dracula-orange-rgb);
+        --now-button-stateful--primary--color--selected_active: var(--dracula-orange-rgb);
+        --now-button-stateful--primary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button-stateful--primary--background-color-alpha--hover: 1;
+        --now-button-stateful--primary--background-color--active: var(--dracula-hover-rgb);
+        --now-button-stateful--primary--background-color-alpha--active: 1;
+        --now-button-stateful--primary--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-button-stateful--primary--background-color-alpha--selected_hover: 1;
+        --now-button-stateful--primary--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-button-stateful--primary--background-color-alpha--selected_active: 1;
+
+        /* Activity filter/search toggles use the tertiary highlighted variant. */
+        --now-button-stateful--tertiary--color: var(--dracula-foreground-rgb);
+        --now-button-stateful--tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-button-stateful--tertiary--color--active: var(--dracula-pink-rgb);
+        --now-button-stateful--tertiary--color--selected: var(--dracula-yellow-rgb);
+        --now-button-stateful--tertiary--color--selected_hover: var(--dracula-orange-rgb);
+        --now-button-stateful--tertiary--color--selected_active: var(--dracula-orange-rgb);
+        --now-button-stateful--tertiary--background-color--hover: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary--background-color-alpha--hover: 1;
+        --now-button-stateful--tertiary--background-color--active: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary--background-color-alpha--active: 1;
+        --now-button-stateful--tertiary--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary--background-color-alpha--selected_hover: 1;
+        --now-button-stateful--tertiary--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary--background-color-alpha--selected_active: 1;
+        --now-button-stateful--tertiary_highlighted--background-color--selected: var(--dracula-selection-rgb);
+        --now-button-stateful--tertiary_highlighted--background-color-alpha--selected: 1;
+        --now-button-stateful--tertiary_highlighted--border-color--selected: var(--dracula-purple-rgb);
+        --now-button-stateful--tertiary_highlighted--color--selected: var(--dracula-yellow-rgb);
+        --now-button-stateful--tertiary_highlighted--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary_highlighted--background-color-alpha--selected_hover: 1;
+        --now-button-stateful--tertiary_highlighted--border-color--selected_hover: var(--dracula-pink-rgb);
+        --now-button-stateful--tertiary_highlighted--color--selected_hover: var(--dracula-orange-rgb);
+        --now-button-stateful--tertiary_highlighted--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-button-stateful--tertiary_highlighted--background-color-alpha--selected_active: 1;
+        --now-button-stateful--tertiary_highlighted--border-color--selected_active: var(--dracula-pink-rgb);
+        --now-button-stateful--tertiary_highlighted--color--selected_active: var(--dracula-orange-rgb);
+
+        /* Links */
+        --now-actionable_link_label--primary--color: var(--dracula-cyan-rgb);
+        --now-actionable_link_label--primary--color--active: var(--dracula-cyan-rgb);
+        --now-actionable_link_label--primary--color--hover: var(--dracula-bright-cyan-rgb);
+        --now-text-link--primary--color: var(--dracula-pink-rgb);
+        --now-text-link--primary--color--active: var(--dracula-cyan-rgb);
+        --now-text-link--primary--color--hover: var(--dracula-orange-rgb);
+        --now-text-link--secondary--color: var(--dracula-orange-rgb);
+        --now-text-link--secondary--color--hover: var(--dracula-cyan-rgb);
+
+        /* Cards and ticket labels */
+        --now-card--background-color: var(--dracula-background-rgb);
+        --now-card--border-color--active: var(--dracula-functional-orange-rgb);
+        --now-card--border-color--selected: var(--dracula-pink-rgb);
+        --now-card-header_tagline--secondary--color: var(--dracula-pink-rgb);
+        --now-container-card--background-color: var(--dracula-background-rgb);
+        --now-container-card--primary--color: var(--dracula-foreground-rgb);
+        --now-container-card_header--primary--color: var(--dracula-foreground-rgb);
+        --now-container-card_subheader--tertiary--color: var(--dracula-foreground-rgb);
+        --now-label-value-stacked_label--color: var(--dracula-foreground-rgb);
+        --now-label-value-stacked_value--color: var(--dracula-foreground-rgb);
+        --now-label-value-tabbed_label--color: var(--dracula-foreground-rgb);
+        --now-label-value-tabbed_value--color: var(--dracula-foreground-rgb);
+        --now-label-value_previous--color: var(--dracula-foreground-rgb);
+        --now-sn-card--row--color: var(--dracula-foreground-rgb);
+        --now-sn-card--title--color: var(--dracula-foreground-rgb);
+        --now-view-control-collapse_header--primary--color: var(--dracula-foreground-rgb);
+        /* Date glyphs and collapse arrows inherit this; section titles override it. */
+        --now-view-control_header--primary--color: var(--dracula-comment-rgb);
+
+        /* Fields and controls */
+        --now-form-control-input--primary--background-color: var(--dracula-background-rgb);
+        --now-form-control-input--primary--background-color--readonly: var(--dracula-background-rgb);
+        --now-form-control-input--primary--background-color--focus: var(--dracula-background-rgb);
+        --now-form-control-input--primary--border-color: var(--dracula-comment-rgb);
+        --now-form-control-input--primary--border-color--readonly: var(--dracula-comment-rgb);
+        --now-form-control-input--primary--border-color--hover: var(--dracula-purple-rgb);
+        --now-form-control-input--primary--border-block-end-color--hover: var(--dracula-purple-rgb);
+        --now-form-control-input--primary--border-color--focus: var(--dracula-pink-rgb);
+        --now-form-control-input--background-color-alpha: 1;
+        --now-form-control_value--selection--background-color: var(--dracula-selection-rgb);
+        --now-form-control_value--selection--color: var(--dracula-foreground-rgb);
+        --now-form-control_label--primary--color: var(--dracula-foreground-rgb);
+        --now-toggle_label--color: var(--dracula-foreground-rgb);
+        --now-form-control_label_icon--primary--color: var(--dracula-foreground-rgb);
+        --now-form-field--background-color: var(--dracula-background-rgb);
+        --now-form-field--background-color--focus: var(--dracula-background-rgb);
+        --now-form-field--background-color--hover: var(--dracula-background-rgb);
+        --now-form-field--background-color--opened: var(--dracula-background-rgb);
+        --now-form-field--border-color: var(--dracula-comment-rgb);
+        --now-form-field--border-color--focus: var(--dracula-pink-rgb);
+        --now-form-field--border-color--hover: var(--dracula-purple-rgb);
+        --now-form-field--border-color--opened: var(--dracula-pink-rgb);
+        --now-form-field--color: var(--dracula-foreground-rgb);
+        --now-form-field_inset--color--hover: var(--dracula-functional-orange-rgb);
+        --now-form-field_label--color: var(--dracula-foreground-rgb);
+        --now-form-field_message--info--background-color: var(--dracula-background-rgb);
+        --now-form-field_message--info--border-color: var(--dracula-cyan-rgb);
+        --now-form-field_message--info--color: var(--dracula-foreground-rgb);
+        --now-form-field_message_icon--info--color: var(--dracula-cyan-rgb);
+        --now-input--background-color: var(--dracula-background-rgb);
+        --now-input--background-color--focus: var(--dracula-background-rgb);
+        --now-input--background-color--hover: var(--dracula-hover-rgb);
+        --now-input--background-color--readonly: var(--dracula-background-rgb);
+        --now-input--background-color-alpha--readonly: 1;
+        --now-input--border-color: var(--dracula-comment-rgb);
+        --now-input--border-block-end-color: var(--dracula-comment-rgb);
+        --now-input--border-color--readonly: var(--dracula-comment-rgb);
+        --now-input--border-color--hover: var(--dracula-purple-rgb);
+        --now-input--border-color--focus: var(--dracula-pink-rgb);
+        --now-input--selection--background-color: var(--dracula-selection-rgb);
+        --now-input--selection--color: var(--dracula-foreground-rgb);
+        --now-input--color: var(--dracula-foreground-rgb);
+        --now-input--color--readonly: var(--dracula-foreground-rgb);
+        --now-input_placeholder--color: var(--dracula-foreground-rgb);
+        --now-select--background-color: var(--dracula-background-rgb);
+        --now-select--background-color--focus: var(--dracula-background-rgb);
+        --now-select--background-color--hover: var(--dracula-hover-rgb);
+        --now-select--background-color--opened: var(--dracula-selection-rgb);
+        --now-select--background-color--readonly: var(--dracula-background-rgb);
+        --now-select--background-color-alpha--readonly: 1;
+        --now-select--border-color: var(--dracula-comment-rgb);
+        --now-select--border-block-end-color: var(--dracula-comment-rgb);
+        --now-select--border-color--readonly: var(--dracula-comment-rgb);
+        --now-select--border-color--hover: var(--dracula-purple-rgb);
+        --now-select--border-block-end-color--hover: var(--dracula-purple-rgb);
+        --now-select--border-color--focus: var(--dracula-pink-rgb);
+        --now-select--color: var(--dracula-foreground-rgb);
+        --now-select_placeholder--color: var(--dracula-foreground-rgb);
+        --now-select_trigger-icon--color: var(--dracula-foreground-rgb);
+        --now-select_trigger-icon--color--focus: var(--dracula-foreground-rgb);
+        --now-select_trigger-icon--color--hover: var(--dracula-foreground-rgb);
+        --now-select_trigger-icon--color--opened: var(--dracula-foreground-rgb);
+        --now-textarea--background-color: var(--dracula-background-rgb);
+        --now-textarea--background-color--focus: var(--dracula-background-rgb);
+        --now-textarea--background-color--hover: var(--dracula-hover-rgb);
+        --now-textarea--background-color--readonly: var(--dracula-background-rgb);
+        --now-textarea--background-color-alpha--readonly: 1;
+        --now-textarea--border-color: var(--dracula-comment-rgb);
+        --now-textarea--border-block-end-color: var(--dracula-comment-rgb);
+        --now-textarea--border-color--readonly: var(--dracula-comment-rgb);
+        --now-textarea--border-color--hover: var(--dracula-purple-rgb);
+        --now-textarea--border-block-end-color--hover: var(--dracula-purple-rgb);
+        --now-textarea--border-color--focus: var(--dracula-pink-rgb);
+        --now-textarea--selection--background-color: var(--dracula-selection-rgb);
+        --now-textarea--selection--color: var(--dracula-foreground-rgb);
+        --now-textarea--color: var(--dracula-foreground-rgb);
+        --now-textarea--color--readonly: var(--dracula-foreground-rgb);
+        --now-typeahead--background-color: var(--dracula-background-rgb);
+        --now-typeahead--background-color--focus: var(--dracula-background-rgb);
+        --now-typeahead--background-color--hover: var(--dracula-hover-rgb);
+        --now-typeahead--background-color--readonly: var(--dracula-background-rgb);
+        --now-typeahead--background-color-alpha--readonly: 1;
+        --now-typeahead--border-color: var(--dracula-comment-rgb);
+        --now-typeahead--border-block-end-color: var(--dracula-comment-rgb);
+        --now-typeahead--border-color--readonly: var(--dracula-comment-rgb);
+        --now-typeahead--border-color--hover: var(--dracula-purple-rgb);
+        --now-typeahead--border-block-end-color--hover: var(--dracula-purple-rgb);
+        --now-typeahead--border-color--focus: var(--dracula-pink-rgb);
+        --now-typeahead--color: var(--dracula-foreground-rgb);
+        --now-typeahead--color--readonly: var(--dracula-foreground-rgb);
+        --now-typeahead_placeholder--color: var(--dracula-foreground-rgb);
+
+        /* Numeric counts use light lavender with dark text, like priority labels. */
+        --now-badge--secondary_gray--background-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_gray--border-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_gray--color: var(--dracula-background-rgb);
+        --now-badge--secondary_info--background-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_info--border-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_info--color: var(--dracula-background-rgb);
+        --now-badge--secondary_low--background-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_low--border-color: var(--dracula-bright-purple-rgb);
+        --now-badge--secondary_low--color: var(--dracula-background-rgb);
+
+        /* SLA warning values retain their status color without pale native fills. */
+        --now-highlighted-value--tertiary_warning--background-color: var(--dracula-background-rgb);
+        --now-highlighted-value--tertiary_warning--border-color: var(--dracula-yellow-rgb);
+        --now-highlighted-value--tertiary_warning--color: var(--dracula-foreground-rgb);
+        --now-highlighted-value_icon--tertiary_warning--color: var(--dracula-yellow-rgb);
+
+        /* Dropdowns and pagination */
+        --now-menu-list_label--primary--color: var(--dracula-foreground-rgb);
+        --now-menu-list_sublabel--primary--color: var(--dracula-foreground-rgb);
+        --now-menu-list--primary--background-color--hover: var(--dracula-hover-rgb);
+        --now-dropdown_label--color: var(--dracula-foreground-rgb);
+        --now-dropdown--bare_secondary--background-color--active: var(--dracula-hover-rgb);
+        --now-dropdown--bare_secondary--background-color--hover: var(--dracula-hover-rgb);
+        --now-dropdown--bare_secondary--background-color-alpha--active: 1;
+        --now-dropdown--bare_secondary--background-color-alpha--hover: 1;
+        --now-dropdown--bare_secondary--color: var(--dracula-foreground-rgb);
+        --now-dropdown--bare_secondary--color--active: var(--dracula-foreground-rgb);
+        --now-dropdown--bare_secondary--color--hover: var(--dracula-cyan-rgb);
+        --now-dropdown-list--background-color: var(--dracula-background-rgb);
+        --now-dropdown-list--background-color--focus: var(--dracula-selection-rgb);
+        --now-dropdown-list--background-color--selected: var(--dracula-selection-rgb);
+        --now-dropdown-list--background-color-alpha--focus: 1;
+        --now-dropdown-list--color: var(--dracula-foreground-rgb);
+        --now-dropdown-list--color--focus: var(--dracula-foreground-rgb);
+        --now-dropdown-list--color--selected: var(--dracula-foreground-rgb);
+        --now-dropdown_icon--bare_secondary--color: var(--dracula-foreground-rgb);
+        --now-dropdown_icon--bare_secondary--color--active: var(--dracula-foreground-rgb);
+        --now-dropdown_icon--bare_secondary--color--hover: var(--dracula-cyan-rgb);
+        --now-dropdown_trigger-icon--bare_secondary--color: var(--dracula-foreground-rgb);
+        --now-dropdown_trigger-icon--bare_secondary--color--active: var(--dracula-foreground-rgb);
+        --now-dropdown_trigger-icon--bare_secondary--color--hover: var(--dracula-cyan-rgb);
+        --now-pagination-control--background-color--active: var(--dracula-hover-rgb);
+        --now-pagination-control--background-color--hover: var(--dracula-hover-rgb);
+        --now-pagination-control--color--active: var(--dracula-orange-rgb);
+        --now-pagination-control--color--hover: var(--dracula-orange-rgb);
+        --now-pagination-control--color: var(--dracula-foreground-rgb);
+        --now-pagination-control_page-range-label--color: var(--dracula-foreground-rgb);
+        /* Unselected page buttons consume a full color; state tokens use triplets. */
+        --now-pagination-control_button--color: var(--dracula-text);
+        --now-pagination-control_button--color--hover: var(--dracula-pink-rgb);
+        --now-pagination-control_button--color--active: var(--dracula-orange-rgb);
+        --now-pagination-control_button--color--selected: var(--dracula-foreground-rgb);
+        --now-pagination-control_button--color--selected_hover: var(--dracula-pink-rgb);
+        --now-pagination-control_button--color--selected_active: var(--dracula-orange-rgb);
+        --now-pagination-control_button--background-color--hover: var(--dracula-hover-rgb);
+        --now-pagination-control_button--background-color-alpha--hover: 1;
+        --now-pagination-control_button--background-color--active: var(--dracula-hover-rgb);
+        --now-pagination-control_button--background-color-alpha--active: 1;
+        --now-pagination-control_button--background-color--selected: var(--dracula-selection-rgb);
+        --now-pagination-control_button--background-color-alpha--selected: 1;
+        --now-pagination-control_button--background-color--selected_hover: var(--dracula-hover-rgb);
+        --now-pagination-control_button--background-color-alpha--selected_hover: 1;
+        --now-pagination-control_button--background-color--selected_active: var(--dracula-hover-rgb);
+        --now-pagination-control_button--background-color-alpha--selected_active: 1;
+        --now-pagination-control_dropdown--color: var(--dracula-foreground-rgb);
+        --now-pagination-control_dropdown--color--hover: var(--dracula-pink-rgb);
+        --now-pagination-control_dropdown--color--active: var(--dracula-orange-rgb);
+        --now-pagination-control_dropdown_label--color: var(--dracula-foreground-rgb);
+        --now-pagination-control_dropdown_trigger-icon--color: var(--dracula-foreground-rgb);
+        --now-pagination-control_dropdown_trigger-icon--color--hover: var(--dracula-pink-rgb);
+        --now-pagination-control_dropdown_trigger-icon--color--active: var(--dracula-orange-rgb);
+        --now-pagination-control_dropdown--background-color--hover: var(--dracula-hover-rgb);
+        --now-pagination-control_dropdown--background-color-alpha--hover: 1;
+        --now-pagination-control_dropdown--background-color--active: var(--dracula-hover-rgb);
+        --now-pagination-control_dropdown--background-color-alpha--active: 1;
+
+        /* Checkboxes and toggles */
+        --now-checkbox--background-color--checked: var(--dracula-pink-rgb);
+        --now-checkbox--background-color--checked_active: var(--dracula-pink-rgb);
+        --now-checkbox--background-color--checked_hover: var(--dracula-orange-rgb);
+        --now-checkbox--border-color--checked: var(--dracula-pink-rgb);
+        --now-checkbox--border-color--checked_active: var(--dracula-pink-rgb);
+        --now-checkbox--border-color--checked_focus: var(--dracula-pink-rgb);
+        --now-checkbox--border-color--checked_hover: var(--dracula-orange-rgb);
+        --now-checkbox--border-color--focus: var(--dracula-pink-rgb);
+        --now-checkbox--border-color--hover: var(--dracula-pink-rgb);
+        --now-checkbox_label--color: var(--dracula-foreground-rgb);
+        --now-radio-buttons--background-color--active: var(--dracula-background-rgb);
+        --now-radio-buttons--background-color--hover: var(--dracula-background-rgb);
+        --now-radio-buttons--border-color--active: var(--dracula-pink-rgb);
+        --now-radio-buttons--border-color--focus: var(--dracula-pink-rgb);
+        --now-radio-buttons--border-color--hover: var(--dracula-pink-rgb);
+        --now-radio-buttons_radio--background-color: var(--dracula-pink-rgb);
+        --now-radio-buttons_radio--background-color--hover: var(--dracula-pink-rgb);
+        --now-radio-buttons_radio--background-color--readonly: var(--dracula-pink-rgb);
+        --now-toggle_track--background-color--checked: var(--dracula-pink-rgb);
+        --now-toggle_track--border-color--checked: var(--dracula-foreground-rgb);
+
+        /* Date and time */
+        --now-date-time_cell--background-color--active: var(--dracula-pink-rgb);
+        --now-date-time_cell--background-color--adjacent_active: var(--dracula-pink-rgb);
+        --now-date-time_cell--background-color--adjacent_hover: var(--dracula-pink-rgb);
+        --now-date-time_cell--background-color--hover: var(--dracula-pink-rgb);
+        --now-date-time_cell--background-color--now_active: var(--dracula-hover-rgb);
+        --now-date-time_cell--background-color--now_hover: var(--dracula-hover-rgb);
+        --now-date-time_cell--background-color--preview: var(--dracula-selection-rgb);
+        --now-date-time_cell--background-color--range: var(--dracula-selection-rgb);
+        --now-date-time_cell--background-color--range_active: var(--dracula-selection-rgb);
+        --now-date-time_cell--background-color--range_hover: var(--dracula-purple-rgb);
+        --now-date-time_cell--background-color--selected: var(--dracula-pink-rgb);
+        --now-date-time_cell--background-color--selected_active: var(--dracula-functional-orange-rgb);
+        --now-date-time_cell--background-color--selected_hover: var(--dracula-orange-rgb);
+        --now-date-time_cell--border-color--now: var(--dracula-pink-rgb);
+        --now-date-time_cell--border-color--now_active: var(--dracula-functional-orange-rgb);
+        --now-date-time_cell--border-color--now_hover: var(--dracula-orange-rgb);
+        --now-date-time_cell--color--now: var(--dracula-pink-rgb);
+        --now-date-time_cell--color--now_active: var(--dracula-orange-rgb);
+        --now-date-time_cell--color--now_hover: var(--dracula-orange-rgb);
+
+        /* Pills */
+        --now-pill--background-color: var(--dracula-selection-rgb);
+        --now-pill--background-color--active: var(--dracula-background-rgb);
+        --now-pill--background-color--hover: var(--dracula-hover-rgb);
+        --now-pill--background-color--selected: var(--dracula-pink-rgb);
+        --now-pill--background-color--selected_active: var(--dracula-functional-orange-rgb);
+        --now-pill--background-color--selected_hover: var(--dracula-orange-rgb);
+        --now-pill--border-color: var(--dracula-purple-rgb);
+        --now-pill--border-color--active: var(--dracula-pink-rgb);
+        --now-pill--border-color--hover: var(--dracula-pink-rgb);
+        --now-pill--border-color--selected: var(--dracula-pink-rgb);
+        --now-pill--border-color--selected_active: var(--dracula-functional-orange-rgb);
+        --now-pill--border-color--selected_hover: var(--dracula-orange-rgb);
+        --now-pill--color: var(--dracula-foreground-rgb);
+        --now-pill--color--active: var(--dracula-orange-rgb);
+        --now-pill--color--hover: var(--dracula-pink-rgb);
+        --now-pill_identifier--background-color--active: var(--dracula-background-rgb);
+        --now-pill_identifier--background-color--selected: var(--dracula-background-rgb);
+        --now-pill_identifier--background-color--selected_active: var(--dracula-background-rgb);
+        --now-pill_identifier--background-color--selected_hover: var(--dracula-background-rgb);
+        --now-pill_identifier--border-color--active: var(--dracula-pink-rgb);
+        --now-pill_identifier--border-color--selected: var(--dracula-pink-rgb);
+        --now-pill_identifier--border-color--selected_active: var(--dracula-functional-orange-rgb);
+        --now-pill_identifier--border-color--selected_hover: var(--dracula-orange-rgb);
+        --now-pill_identifier--color--active: var(--dracula-orange-rgb);
+        --now-pill_identifier--color--hover: var(--dracula-pink-rgb);
+        --now-pill_identifier--color--selected: var(--dracula-orange-rgb);
+        --now-pill_identifier--color--selected_active: var(--dracula-orange-rgb);
+        --now-pill_identifier--color--selected_hover: var(--dracula-orange-rgb);
+
+        /* Loading */
+        --now-loader_icon--color: var(--dracula-pink-rgb);
+        --now-loading--initial--background-color: var(--dracula-pink-rgb);
+        --now-loading--initial--border-color: var(--dracula-orange-rgb);
+    }
+    table:nth-child(11) {
+        background-color: rgb(255 255 255 / 0%)!important
+    }
+}
+
+/* Legacy search rows share one ramp token for translucent hover fills and
+   opaque focus borders. Keep this adjustment out of other Workspace pages. */
+@-moz-document regexp("https:\\/\\/([a-zA-Z0-9-]*(?<!preprod)\\.service-now\\.com|mysupport\\.[a-zA-Z0-9-]*\\.[a-zA-Z]*)\\/now\\/nav\\/ui\\/search\\/.*") {
+    :root {
+        --now-color--primary-1: var(--dracula-comment-rgb);
+    }
+}
+
+/* Portal content is loaded in separate documents from Workspace. */
+@-moz-document regexp("https:\\/\\/(?:[a-zA-Z0-9-]+\\.)+service-now\\.com\\/sp.*"), regexp("https:\\/\\/parkerh\\.service-now\\.com\\/kb(?:[/?#].*)?") {
+    /* Base surfaces */
+    html, body {
+        color-scheme: dark;
+        background-color: var(--dracula-page) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    section.sp-scroll, .homepage-quicklinks, .breadcrumbs-container,
+    main > div[style*="background-color"]:not([style*="background-image"]) {
+        background-color: var(--dracula-page) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .navbar.navbar-inverse, .panel, .list-group-item, .dropdown-menu,
+    .modal-content, .well, .select2-drop, .select2-container .select2-choice,
+    .select2-container-multi .select2-choices, .item-header {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .panel-heading, .panel-footer {
+        background-color: var(--dracula-selection) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    /* Shared Bootstrap tables; do not recolor arbitrary article-content tables. */
+    .table,
+    .table-striped > tbody > tr:nth-of-type(odd) {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .table-striped > tbody > tr:nth-of-type(even) {
+        background-color: var(--dracula-page) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .table > thead > tr > th, .table > thead > tr > td,
+    .table > tbody > tr > th, .table > tbody > tr > td,
+    .table > tfoot > tr > th, .table > tfoot > tr > td {
+        border-color: var(--dracula-border) !important;
+    }
+
+    .table-striped > tbody > tr:hover,
+    .table-hover > tbody > tr:hover,
+    .table-hover > tbody > tr:focus-within {
+        background-color: var(--dracula-hover) !important;
+    }
+
+    .table > tbody > tr.active > td, .table > tbody > tr.active > th {
+        background-color: var(--dracula-selection) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    /* Text and links */
+    .navbar a, .navbar button, .panel-heading, .panel-heading h1,
+    .panel-heading h2, .panel-heading h3, .panel-heading h4,
+    main h1, main h2, main h3, main h4, main label, .circle_icon,
+    .circle_icon h2, .cm-main-search, .text-muted, .breadcrumbs .a-disabled {
+        color: var(--dracula-text) !important;
+    }
+
+    .alert h1, .alert h2, .alert h3, .alert h4 {
+        color: inherit !important;
+    }
+
+    a, .transparent-button, .kb-breadcrumb-item button {
+        color: var(--dracula-link) !important;
+    }
+
+    a:hover, a:focus, .navbar a:hover, .navbar a:focus,
+    .transparent-button:hover, .kb-breadcrumb-item button:hover {
+        color: var(--dracula-link-hover) !important;
+    }
+
+    .breadcrumbs a:hover, .breadcrumbs a:focus {
+        background-color: var(--dracula-hover) !important;
+        color: var(--dracula-pink) !important;
+    }
+
+    /* Header menus */
+    .navbar .header-menu-item > a:hover,
+    .navbar .header-menu-item > a:focus,
+    .navbar .lang-popup-link:hover,
+    .navbar .lang-popup-link:focus,
+    .navbar #profile-dropdown:hover,
+    .navbar #profile-dropdown:focus,
+    .navbar .dropdown-menu > li > a:hover,
+    .navbar .dropdown-menu > li > a:focus,
+    .navbar .language-selector-popover a:hover,
+    .navbar .language-selector-popover a:focus {
+        background-color: var(--dracula-hover) !important;
+        color: var(--dracula-pink) !important;
+    }
+
+    .popover, .tooltip-inner {
+        background-color: var(--dracula-surface) !important;
+        border-color: var(--dracula-border) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .popover.bottom > .arrow, .tooltip.bottom .tooltip-arrow {
+        border-bottom-color: var(--dracula-border) !important;
+    }
+
+    .popover.bottom > .arrow::after {
+        border-bottom-color: var(--dracula-surface) !important;
+    }
+
+    .popover.top > .arrow, .tooltip.top .tooltip-arrow {
+        border-top-color: var(--dracula-border) !important;
+    }
+
+    .popover.top > .arrow::after {
+        border-top-color: var(--dracula-surface) !important;
+    }
+
+    .popover.left > .arrow, .tooltip.left .tooltip-arrow {
+        border-left-color: var(--dracula-border) !important;
+    }
+
+    .popover.left > .arrow::after {
+        border-left-color: var(--dracula-surface) !important;
+    }
+
+    .popover.right > .arrow, .tooltip.right .tooltip-arrow {
+        border-right-color: var(--dracula-border) !important;
+    }
+
+    .popover.right > .arrow::after {
+        border-right-color: var(--dracula-surface) !important;
+    }
+
+    .popover-title {
+        background-color: var(--dracula-selection) !important;
+        border-color: var(--dracula-border) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .navbar .language-selector-popover h3 {
+        color: var(--dracula-text) !important;
+    }
+
+    /* Shared status colors; preserve the status labels/icons as well as color. */
+    .alert {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .alert-success { border-color: var(--dracula-green) !important; }
+    .alert-info { border-color: var(--dracula-cyan) !important; }
+    .alert-warning { border-color: var(--dracula-yellow) !important; }
+    .alert-danger { border-color: var(--dracula-red) !important; }
+
+    .text-success, .has-success .help-block { color: var(--dracula-green) !important; }
+    .text-info { color: var(--dracula-cyan) !important; }
+    .text-warning, .has-warning .help-block { color: var(--dracula-yellow) !important; }
+    .text-danger, .has-error .help-block { color: var(--dracula-red) !important; }
+
+    .alert .close, .alert .dismiss-notifications {
+        color: var(--dracula-text) !important;
+        opacity: .8;
+        text-shadow: none;
+    }
+
+    .alert .close:hover, .alert .close:focus,
+    .alert .dismiss-notifications:hover, .alert .dismiss-notifications:focus {
+        color: var(--dracula-pink) !important;
+    }
+
+    /* Lists, forms, and buttons */
+    a.list-group-item:not(.active, .disabled, [aria-disabled="true"]):is(:hover, :focus),
+    button.list-group-item:not(.active, :disabled, .disabled, [aria-disabled="true"]):is(:hover, :focus),
+    .dropdown-menu > li:not(.disabled) > a:hover,
+    .dropdown-menu > li:not(.disabled) > a:focus,
+    .select2-results .select2-highlighted {
+        background-color: var(--dracula-hover) !important;
+        color: var(--dracula-link-hover) !important;
+    }
+
+    .list-group-item.active, .list-group-item.active:hover,
+    .list-group-item.active:focus,
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.active > a,
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.active > a:hover,
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.active > a:focus {
+        background-color: var(--dracula-selection) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-link) !important;
+    }
+
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.disabled > a,
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.disabled > a:hover,
+    :is(.dropdown-menu, .navbar .dropdown-menu) > li.disabled > a:focus {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        opacity: .65;
+    }
+
+    .form-control, .sc-basic-select, .select2-search input {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .form-control:focus, .sc-basic-select:focus,
+    .select2-search input:focus, .select2-container-active .select2-choice,
+    .select2-container-active .select2-choices {
+        border-color: var(--dracula-focus) !important;
+    }
+
+    .form-control::placeholder, .select2-search input::placeholder {
+        color: var(--dracula-text) !important;
+        opacity: .7;
+    }
+
+    .form-control[readonly], .form-control:disabled,
+    fieldset[disabled] .form-control, .input-group-addon,
+    .select2-container-multi .select2-choices .select2-search-choice {
+        background-color: var(--dracula-selection) !important;
+        border-color: var(--dracula-border) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .select2-container .select2-choice,
+    .select2-container .select2-choice .select2-arrow,
+    .select2-container-multi .select2-choices,
+    .select2-container-multi .select2-choices .select2-search-choice {
+        background-image: none !important;
+    }
+
+    .select2-container .select2-choice .select2-arrow {
+        background-color: var(--dracula-selection) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .has-error .form-control, .has-error .form-control:focus {
+        border-color: var(--dracula-red) !important;
+    }
+
+    .has-warning .form-control, .has-warning .form-control:focus {
+        border-color: var(--dracula-yellow) !important;
+    }
+
+    .has-success .form-control, .has-success .form-control:focus {
+        border-color: var(--dracula-green) !important;
+    }
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--dracula-focus) !important;
+        outline-offset: 2px;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+        accent-color: var(--dracula-purple);
+    }
+
+    .btn-default {
+        background-color: var(--dracula-selection) !important;
+        border-color: var(--dracula-border) !important;
+        color: var(--dracula-text) !important;
+    }
+
+    .btn-default:is(:hover, :focus):not(:disabled, .disabled, [aria-disabled="true"]) {
+        background-color: var(--dracula-hover) !important;
+        border-color: var(--dracula-focus) !important;
+    }
+
+    .btn-primary {
+        background-color: var(--dracula-purple) !important;
+        border-color: var(--dracula-purple) !important;
+        color: var(--dracula-background) !important;
+    }
+
+    .btn-primary:is(:hover, :focus):not(:disabled, .disabled, [aria-disabled="true"]) {
+        background-color: var(--dracula-pink) !important;
+        border-color: var(--dracula-pink) !important;
+    }
+
+    .btn-success { --dracula-button-fill: var(--dracula-green); }
+    .btn-info { --dracula-button-fill: var(--dracula-cyan); }
+    .btn-warning { --dracula-button-fill: var(--dracula-yellow); }
+    .btn-danger { --dracula-button-fill: var(--dracula-red); }
+
+    :is(.btn-success, .btn-info, .btn-warning, .btn-danger) {
+        background-color: var(--dracula-button-fill) !important;
+        border-color: var(--dracula-button-fill) !important;
+        color: var(--dracula-background) !important;
+    }
+
+    :is(.btn-success, .btn-info, .btn-warning, .btn-danger):is(:hover, :focus):not(:disabled, .disabled, [aria-disabled="true"]) {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-button-fill) !important;
+    }
+
+    .btn-link {
+        color: var(--dracula-link) !important;
+    }
+
+    .btn-link:is(:hover, :focus):not(:disabled, .disabled, [aria-disabled="true"]) {
+        color: var(--dracula-link-hover) !important;
+    }
+
+    .btn:disabled, .btn.disabled, .btn[aria-disabled="true"] {
+        opacity: .65;
+    }
+
+    /* Tabs and pagination share menu/link states without changing layout. */
+    .nav-tabs, .nav-tabs > li > a,
+    .pagination > li > a, .pagination > li > span {
+        border-color: var(--dracula-border) !important;
+    }
+
+    .nav-tabs > li > a,
+    .pagination > li > a, .pagination > li > span {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-link) !important;
+    }
+
+    .nav-tabs > li:not(.disabled) > a:hover,
+    .nav-tabs > li:not(.disabled) > a:focus,
+    .pagination > li:not(.disabled):not(.active) > a:hover,
+    .pagination > li:not(.disabled):not(.active) > a:focus {
+        background-color: var(--dracula-hover) !important;
+        color: var(--dracula-link-hover) !important;
+    }
+
+    .nav-tabs > li.active > a,
+    .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus,
+    .pagination > li.active > a, .pagination > li.active > span {
+        background-color: var(--dracula-selection) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-link) !important;
+    }
+
+    .nav-tabs > li.disabled > a,
+    .pagination > li.disabled > a, .pagination > li.disabled > span {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        opacity: .65;
+    }
+
+    /* Widget exceptions for explicit vendor styles and isolated editor chrome. */
+    /* My Tickets: override the widget's higher-specificity white surfaces. */
+    :root .my-tickets-widget.panel,
+    :root .my-tickets-widget.panel .panels-container,
+    :root .my-tickets-widget.panel .list-group-item,
+    :root .my-tickets-widget.panel .panel-body,
+    :root .my-tickets-widget.panel .table {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    :root .my-tickets-widget.panel .panel-heading {
+        background-color: var(--dracula-selection) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    :root .my-tickets-widget.panel .list-group-item[ng-repeat]:hover,
+    :root .my-tickets-widget.panel .list-group-item[ng-repeat]:focus-within {
+        background-color: var(--dracula-hover) !important;
+    }
+
+    :root .my-tickets-widget.panel .sc-basic-select:not(:disabled),
+    :root .my-tickets-widget.panel .form-control:not([readonly], :disabled) {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    :root .my-tickets-widget.panel .sc-basic-select:focus,
+    :root .my-tickets-widget.panel .form-control:focus {
+        border-color: var(--dracula-pink) !important;
+    }
+
+    /* Portal home */
+    .spw-announcements-root .title > .ng-binding {
+        color: var(--dracula-text) !important;
+    }
+
+    .spw-announcements-root .title:hover > .ng-binding,
+    .spw-announcements-root .title:focus > .ng-binding {
+        color: var(--dracula-cyan) !important;
+    }
+
+    .circle_icon .fa-stack-2x {
+        color: var(--dracula-purple) !important;
+    }
+
+    .circle_icon:hover .fa-stack-2x,
+    .circle_icon:focus .fa-stack-2x {
+        color: var(--dracula-pink) !important;
+    }
+
+    .circle_icon .fa-stack-1x {
+        color: var(--dracula-dark) !important;
+    }
+
+    /* Knowledge */
+    .transparent-button.active, .tab-card-sizing,
+    .kb-description, .kb-breadcrumb .knowledge-base, .kb-about,
+    .kb-about span, .kb-subscribe .sub-text, .kb-subscribe .sub-icon i {
+        color: var(--dracula-text) !important;
+    }
+
+    .tab-card-sizing.active {
+        color: var(--dracula-purple) !important;
+    }
+
+    .kb-subscribe:hover .sub-text, .kb-subscribe:hover .sub-icon i {
+        color: var(--dracula-pink) !important;
+    }
+
+    .kb-list-item .secondary-info .art-label {
+        color: var(--dracula-text) !important;
+    }
+
+    .kb-list-item .kb-rating-stars .glyphicon-star {
+        color: var(--dracula-yellow) !important;
+    }
+
+    /* The editor body is a separate iframe; leave its text/background pair intact. */
+    .kb-comment-wrapper .create-comment {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .kb-comment-wrapper .tox.tox-tinymce {
+        border-color: var(--dracula-border) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-editor-header,
+    .kb-comment-wrapper .tox .tox-toolbar,
+    .kb-comment-wrapper .tox .tox-toolbar__primary,
+    .kb-comment-wrapper .tox .tox-statusbar {
+        background: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-toolbar__group {
+        border-color: var(--dracula-border) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-tbtn {
+        color: var(--dracula-text) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-tbtn svg {
+        fill: var(--dracula-foreground) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-tbtn--disabled,
+    .kb-comment-wrapper .tox .tox-tbtn[aria-disabled="true"] {
+        color: var(--dracula-comment) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-tbtn--disabled svg,
+    .kb-comment-wrapper .tox .tox-tbtn[aria-disabled="true"] svg {
+        fill: var(--dracula-comment) !important;
+    }
+
+    .kb-comment-wrapper .tox .tox-tbtn:not(.tox-tbtn--disabled, [aria-disabled="true"]):hover,
+    .kb-comment-wrapper .tox .tox-tbtn:not(.tox-tbtn--disabled, [aria-disabled="true"]):focus-visible,
+    .kb-comment-wrapper .tox .tox-tbtn--enabled {
+        background-color: var(--dracula-selection) !important;
+    }
+
+    .tox-tinymce-aux .tox-menu {
+        background-color: var(--dracula-surface) !important;
+        color: var(--dracula-text) !important;
+        border-color: var(--dracula-border) !important;
+    }
+
+    .tox-tinymce-aux .tox-collection__item {
+        color: var(--dracula-text) !important;
+    }
+
+    .tox-tinymce-aux .tox-collection__item--active,
+    .tox-tinymce-aux .tox-collection__item--enabled {
+        background-color: var(--dracula-selection) !important;
+    }
+
+    .tox-tinymce-aux .tox-collection__item svg {
+        fill: var(--dracula-foreground) !important;
+    }
+
+    .kb-comment-wrapper .cm-attachments {
+        color: var(--dracula-purple) !important;
+    }
+
+    .kb-comment-wrapper .cm-attachments:hover,
+    .kb-comment-wrapper .cm-attachments:focus {
+        color: var(--dracula-pink) !important;
+    }
+
+    /* Knowledge banner and icons */
+    .banner-container {
+        background-color: var(--dracula-selection) !important;
+        background-blend-mode: multiply;
+    }
+
+    img[src$="default_knowledge_base.svg"] {
+        filter: brightness(0) invert(1);
+    }
+}
