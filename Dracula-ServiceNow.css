@@ -3,7 +3,7 @@
 @description A Dracula dark theme for ServiceNow workspaces, Service Portal, and Knowledge, with consistent surfaces, readable controls, and accessible contrast.
 @author kawells
 @namespace https://github.com/kawells/Dracula-ServiceNow
-@version 1.37
+@version 1.38
 ==/UserStyle== */
 /* Shared palette and semantic tokens; component overrides follow below.
    ServiceNow expects RGB triplets, while portal CSS uses complete colors.
@@ -84,6 +84,8 @@
         --now-text-link--secondary--color--hover: var(--dracula-pink-rgb);
         --now-button-iconic--bare_tertiary--color: var(--dracula-foreground-rgb);
         --now-button-iconic--bare_tertiary--color--hover: var(--dracula-pink-rgb);
+        --now-modal_heading--color: var(--dracula-foreground-rgb);
+        --now-modal--background-color: var(--dracula-background-rgb);
 
         /* Flyout menus use their own tokens rather than dropdown-list tokens. */
         --now-flyout-menu-list--background-color: var(--dracula-background-rgb);
